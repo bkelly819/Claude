@@ -20,6 +20,8 @@ p,li{max-width:68ch}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 .hero{background:var(--deep);color:#f2fbfc;padding:36px 0 40px}
 .hero a{color:#9ff0f7}
+.hw{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:24px;align-items:start}@media(max-width:760px){.hw{grid-template-columns:minmax(0,1fr)}.bv{max-width:260px}}
+.bv svg{width:100%;height:auto;color:var(--ink)}.bv text{font:11px Manrope,sans-serif;fill:var(--ink)}.bv figcaption{font-size:13px;color:var(--mute)}.bv{margin:0}
 .hero .grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:32px;align-items:center}
 @media(max-width:860px){.hero .grid{grid-template-columns:minmax(0,1fr)}}
 .lede{font-size:19px;color:#cfe9ec}
@@ -40,6 +42,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--aqua);outline-o
 label{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:10px;flex:1 1 220px}
 input[type=range]{flex:1;accent-color:var(--deep);height:44px}
 .note{font-size:13px;color:var(--mute);margin:8px 0 0}
+.slv{fill:var(--coral)}.win{fill:var(--bg)}.outv{display:none}.outside .outv{display:inline}.outside .cut{display:none}svg text.brand{font-size:19px;font-weight:800;fill:#fff}svg text.brand2{font-size:11px;font-weight:600;fill:#fff}.tog{font-size:14px;color:var(--ink);flex:0 0 auto}.tog input{width:22px;height:22px;accent-color:var(--deep)}
 .wall{fill:var(--wall)}.cav{fill:var(--bg)}.liq{fill:var(--aqua);fill-opacity:.85}.pump{fill:var(--ink)}
 .tube{stroke:var(--ink);stroke-width:3;fill:none}.lead{stroke:var(--mute);stroke-width:1}.gnd{stroke:var(--mute);stroke-dasharray:4 3}
 svg text{font:11.5px Manrope,sans-serif;fill:var(--ink)}
@@ -72,20 +75,21 @@ ul.src{font-size:14px;padding-left:1.1em}
 
 <div class="hero"><div class="wrap grid">
 <div>
-<h1>A pump bottle base that leaves about 1 mL behind, not 12</h1>
-<p class="lede">The <strong>Every Drop base</strong> (working name) moves the bottle's lowest point to sit right under the dip tube. The bottle still stands flat and uses the same pump. It adds no parts, and only the base of the mould changes.</p>
-<p>Press <b>Run</b> or drag the slider to pump both bottles. The standard bottle stops delivering once its tube inlet clears the liquid. The Every Drop base keeps delivering until almost nothing is left.</p>
+<h1>A pump bottle that leaves under 1 mL behind, not 12</h1>
+<p class="lede">The <strong>Every Drop base</strong> (working name) turns the bottle's floor into a funnel that ends right under the dip tube. On the shelf it looks like any flat-bottomed bottle, because the label sleeve runs down to the table. It uses the same pump, adds no parts, and only the base of the mould changes.</p>
+<p>Press <b>Run</b> or drag the slider to pump both bottles. Tick <b>Outside view</b> to see them as a shopper would, with a clear window stripe showing the level. The standard bottle stops delivering once its tube inlet clears the liquid. The Every Drop base keeps delivering until almost nothing is left.</p>
 </div>
 <div class="stage">
 <div class="pair">
-<figure><h3>Standard flat bottom</h3><svg id="sa" viewBox="0 -12 282 430" role="img" aria-label="Cross-section of a standard flat-bottom pump bottle being pumped down"></svg>
+<figure><h3>Standard flat bottom</h3><svg id="sa" viewBox="0 -12 300 430" role="img" aria-label="Cross-section of a standard flat-bottom pump bottle being pumped down"></svg>
 <div class="read"><span>Left in bottle</span><b id="la">500 mL</b><span id="sta" class="st on">Pumping</span></div></figure>
-<figure><h3>Every Drop base</h3><svg id="sb" viewBox="0 -12 282 430" role="img" aria-label="Cross-section of the Every Drop base bottle being pumped down, draining to a centre foot under the dip tube"></svg>
+<figure><h3>Every Drop base</h3><svg id="sb" viewBox="0 -12 300 430" role="img" aria-label="Cross-section of the Every Drop base bottle being pumped down, draining to a centre foot under the dip tube"></svg>
 <div class="read"><span>Left in bottle</span><b id="lb">500 mL</b><span id="stb" class="st on">Pumping</span></div></figure>
 </div>
 <div class="ctl">
 <button id="run" type="button">Run</button>
 <button id="rst" class="ghost" type="button">Reset</button>
+<label class="tog" for="vw"><input id="vw" type="checkbox"> Outside view</label>
 <label for="k">Pump strokes <input id="k" type="range" min="0" max="250" value="0" step="1"><output id="ko">0</output></label>
 </div>
 <p class="note">Simulation of a 500 mL, Ø70 mm bottle with a thin product (shampoo or body wash), 2 mL per stroke, dip tube inlet 3 mm above a flat floor. This is a geometry model, not lab test data. Thick lotions behave differently.</p>
@@ -97,19 +101,30 @@ ul.src{font-size:14px;padding-left:1.1em}
 <p>A dip tube can't touch the floor, or its end seals against it and nothing flows. So every standard pump bottle stops working with a layer of product still covering the whole floor. Consumers notice. They tip bottles over, shake them, add water or cut them open.</p>
 <div class="stats">
 <div><span class="big">up to 26%</span><small>of hand cream left in dip-tube pump dispensers, versus under 1% for jars and airless pumps (<a href="https://mdpi.com/2071-1050/17/3/1056">MDPI <i>Sustainability</i>, 2025</a>)</small></div>
-<div><span class="big">~12 mL</span><small>free product left under the inlet of a 500 mL, Ø70 mm flat-bottom bottle with a 3 mm tube gap, before counting what clings to the walls (geometry estimate)</small></div>
+<div><span class="big">11.5 → 0.8 mL</span><small>free product left when the pump quits, standard flat bottom vs. Every Drop base, in a 500 mL, Ø70 mm bottle. Geometry estimate, before counting what clings to the walls.</small></div>
 <div><span class="big">0 parts</span><small>added by the Every Drop base. It's one blow-moulded shell, in the same material, on the same pump.</small></div>
 </div>
 </div></section>
 
 <section><div class="wrap">
-<h2>How it works: the bottle stands on its own sump</h2>
+<h2>How it works: a funnel inside, a flat look outside</h2>
+<div class="hw">
+<figure class="bv"><svg viewBox="0 0 220 220" role="img" aria-label="Bottom view of the base: a centre sump foot, two solid feet at the ends of the moulding seam, and one small hollow foot to the side">
+<circle cx="110" cy="110" r="96" class="wall" fill-opacity=".35"/><circle cx="110" cy="110" r="96" fill="none" stroke="currentColor" stroke-width="2"/>
+<line x1="14" y1="110" x2="206" y2="110" stroke="currentColor" stroke-dasharray="5 4"/>
+<rect x="20" y="100" width="22" height="20" rx="4" fill="currentColor"/><rect x="178" y="100" width="22" height="20" rx="4" fill="currentColor"/>
+<circle cx="110" cy="30" r="10" fill="none" stroke="currentColor" stroke-width="3"/>
+<circle cx="110" cy="110" r="16" fill="#2bb3c0"/>
+<text x="110" y="148" text-anchor="middle">centre sump foot</text><text x="31" y="140" text-anchor="middle">solid</text><text x="189" y="140" text-anchor="middle">solid</text><text x="110" y="56" text-anchor="middle">small hollow foot</text><text x="110" y="88" text-anchor="middle">moulding seam</text>
+</svg><figcaption>Bottom view. Three edge feet are the minimum for a stable stand.</figcaption></figure>
 <div class="cols">
-<div class="card"><h3>1. Centre foot = sump</h3><p>The middle of the base drops to the table as a small foot. Inside, that foot is the lowest point in the bottle, and the dip tube ends 2 mm above it.</p></div>
-<div class="card"><h3>2. Floor slopes to the centre</h3><p>Between the centre foot and the side wall, the floor is a shallow cone (about 15°). Liquid on it runs inward to the foot instead of spreading across a flat floor.</p></div>
-<div class="card"><h3>3. Small perimeter feet keep it stable</h3><p>Three or four small feet at the edge sit level with the centre foot, so the bottle stands flat and steady. Each traps only about 0.15 mL, much less than a continuous rim would.</p></div>
-</div>
-<p class="note">Why this is different from a double base or a base cup: a blow-moulded bottle is a thin shell, so the inside floor normally copies the outside. Here the shell's own shape is the funnel, with no inner floor, insert, adhesive or second part.</p>
+<div class="card"><h3>1. Centre foot = sump</h3><p>The middle of the base drops to the table as a small foot. Inside, it's the lowest point in the bottle, and the dip tube ends 2 mm above it.</p></div>
+<div class="card"><h3>2. Funnel floor</h3><p>From the side wall down to the centre foot, the floor is a shallow cone of about 15°. Product runs inward instead of spreading across a flat floor.</p></div>
+<div class="card"><h3>3. Two solid feet from the seam</h3><p>Extrusion blow moulding pinches the plastic tube shut across the base, leaving a solid seam. Its two ends are shaped into solid feet, so they trap no product.</p></div>
+<div class="card"><h3>4. One small hollow foot</h3><p>A third foot to the side makes the stand stable. It's the only pocket, at about 0.15 mL.</p></div>
+<div class="card"><h3>5. Sleeve to the table</h3><p>The shrink-sleeve label runs down to the standing surface. It hides the feet and funnel, so the bottle looks flat-bottomed, and a clear stripe shows the level.</p></div>
+</div></div>
+<p class="note">Why not a solid flat base under the funnel? Filling the gap with plastic would roughly double the bottle's plastic. An air gap needs a second part, which is the old double-base approach. Here the thin shell itself is the funnel, and the label provides the flat look.</p>
 </div></section>
 
 <section><div class="wrap">
@@ -118,7 +133,7 @@ ul.src{font-size:14px;padding-left:1.1em}
 <div class="card"><h3>No new line, no new pump</h3><p>Same neck finish and stock lotion pump. The only change is a shorter, re-cut dip tube. Fill, cap and label stay as they are.</p></div>
 <div class="card"><h3>Small tooling change</h3><p>Designed as a replacement base insert for an existing extrusion- or stretch-blow mould, rather than a new mould.</p></div>
 <div class="card"><h3>A claim consumers feel</h3><p>"Pumps to the last drop" is visible in the bathroom every time a bottle runs out, and it supports waste-reduction goals and tightening EU packaging rules (<a href="https://cosmeticseurope.eu/policy-corner/packaging-and-packaging-waste-regulation-ppwr/">PPWR</a>).</p></div>
-<div class="card"><h3>Recyclable as before</h3><p>Single material and a single part, so a recyclable HDPE or PET bottle stays recyclable.</p></div>
+<div class="card"><h3>Recyclable as before</h3><p>One part, one material, plus the shrink sleeve the brand may already use. Recyclability depends on the sleeve material, as it does today.</p></div>
 </div>
 </div></section>
 
@@ -127,12 +142,13 @@ ul.src{font-size:14px;padding-left:1.1em}
 <div class="scroll"><table>
 <tr><th>Item</th><th>Starting value</th><th>Notes</th></tr>
 <tr><td>Reference bottle</td><td>500 mL, Ø70 mm round or 70 × 50 mm oval</td><td>The geometry scales to 250 mL–1 L</td></tr>
-<tr><td>Process and material</td><td>EBM (HDPE, PP) or ISBM (PET)</td><td>In PET the centre foot sits at the preform gate. In EBM the pinch-off seam crosses it and must be designed for.</td></tr>
+<tr><td>Process and material</td><td>Extrusion blow moulding (HDPE, PP)</td><td>The solid feet depend on the pinch-off seam. Clear PET bottles have no seam, so all three feet would be hollow (about 1.1 mL left).</td></tr>
 <tr><td>Floor cone</td><td>About 15° from horizontal</td><td>Steeper cones drain faster but use more height</td></tr>
 <tr><td>Centre foot</td><td>Ø12–14 mm, inner floor 2 mm above the standing plane</td><td>It must be wider than the dip-tube position tolerance</td></tr>
-<tr><td>Perimeter feet</td><td>3–4 feet, about 6 mm wide</td><td>Level with the centre foot</td></tr>
+<tr><td>Edge feet</td><td>2 solid feet at the seam ends, 1 small hollow foot (about 0.15 mL)</td><td>All level with the centre foot</td></tr>
+<tr><td>Label</td><td>Full-height shrink sleeve with a clear window stripe</td><td>The sleeve ends level with the standing surface</td></tr>
 <tr><td>Dip tube</td><td>Inlet 2 mm above the foot floor, angled cut</td><td>Stock tube, cut to the new length</td></tr>
-<tr><td>Est. residual, thin product</td><td>About 1.2 mL vs. about 11.5 mL standard</td><td>Free liquid only, from the geometry model</td></tr>
+<tr><td>Est. residual, thin product</td><td>About 0.8 mL vs. about 11.5 mL standard</td><td>Free liquid only, from the geometry model</td></tr>
 <tr><td>Volume cost</td><td>About 4–5 mm extra height for the same fill</td><td>From the same model</td></tr>
 </table></div>
 </div></section>
@@ -145,6 +161,8 @@ ul.src{font-size:14px;padding-left:1.1em}
 <tr><td>Prior-art review (US, EP, KR, CN)</td><td>Done</td></tr>
 <tr><td>Physical prototype and residue testing</td><td>Not started. Open to running it with a partner.</td></tr>
 <tr><td>Thick products (lotion, conditioner)</td><td>Not yet evaluated</td></tr>
+<tr><td>Solid seam feet (moulder review)</td><td>Not yet confirmed</td></tr>
+<tr><td>Sleeve finish at the base (label supplier review)</td><td>Not yet confirmed</td></tr>
 <tr><td>Intellectual property</td><td><span class="blank">fill in before sending</span></td></tr>
 </table>
 </div>
@@ -176,57 +194,65 @@ ul.src{font-size:14px;padding-left:1.1em}
 
 <script>
 {
-const S=1.9,CX=100,BASE=400,R=35,RO=37,FILL=500,DOSE=2;
-const X=(r)=>CX+r*S, Y=(z)=>BASE-z*S;
+const S=1.9,CX=100,BASE=400,R=35,FILL=500,DOSE=2;
+const X=r=>CX+r*S, Y=z=>BASE-z*S;
 const cone=r=>r<6?2:2+8*(r-6)/29;
 const B={
- a:{floor:[[0,2],[35,2]],outer:[[0,0],[37,0]],inlet:5,f:()=>2,extra:0,pockets:[]},
- b:{floor:[[0,2],[6,2],[29,cone(29)],[29.6,2.4],[32.4,2.4],[33,cone(33)],[35,10]],
-    outer:[[0,0],[7,0],[27.6,6.3],[28.6,0],[33.4,0],[34.3,7.6],[37,8.3]],inlet:4,f:cone,extra:.6,pockets:[[29,cone(29)],[29.6,2.4],[32.4,2.4],[33,cone(33)]]}
+ a:{floor:[[0,2],[35,2]],outer:[[0,0],[37,0]],inlet:5,f:()=>2,extra:0,sleeve:8},
+ b:{floor:[[0,2],[6,2],[35,10]],outer:[[0,0],[7,0],[28,6.1],[29.5,0],[37,0]],inlet:4,f:cone,extra:.15,sleeve:0}
 };
 function vol(b,L){if(b===B.a)return Math.PI*R*R*Math.max(0,L-2)/1000;let s=0,n=700,d=R/n;for(let i=0;i<n;i++){const r=(i+.5)*d;s+=2*Math.PI*r*Math.max(0,L-b.f(r))*d}return s/1000+b.extra}
 function level(b,V){let lo=0,hi=190;for(let i=0;i<40;i++){const m=(lo+hi)/2;vol(b,m)<V?lo=m:hi=m}return lo}
-function half(pts,side){return pts.map(([r,z])=>`${X(side*r)},${Y(z)}`)}
 function path(prof,wr,nr){
  const r=prof.map(([a,z])=>`${X(a)},${Y(z)}`),l=prof.slice().reverse().map(([a,z])=>`${X(-a)},${Y(z)}`);
  return `M${X(-nr)},${Y(196)} L${X(-nr)},${Y(178)} Q${X(-wr)},${Y(176)} ${X(-wr)},${Y(160)} L${l.join(' L')} L${r.join(' L')} L${X(wr)},${Y(160)} Q${X(wr)},${Y(176)} ${X(nr)},${Y(178)} L${X(nr)},${Y(196)} Z`;
 }
+const L=(x1,y1,y2,txt)=>`<line class="lead cut" x1="${x1}" y1="${y1}" x2="190" y2="${y2}"/><text class="cut" x="193" y="${y2+4}">${txt}</text>`;
 for(const k of['a','b']){
  const b=B[k],svg=document.getElementById('s'+k);
- const inner=path([...b.floor,[35,b.floor.at(-1)[1]]].filter((p,i,a)=>i===0||p[0]!==a[i-1][0]),35,12);
- const outer=path(b.outer,37,14);
+ const inner=path(b.floor,35,12),outer=path(b.outer,37,14);
  b.stop=vol(b,b.inlet);
- const pk=b.pockets.length?[1,-1].map(s=>`<polygon class="liq" points="${b.pockets.map(([r,z])=>`${X(s*r)},${Y(Math.min(z,cone(29)))}`).join(' ')}"/>`).join(''):'';
+ const sl=b.sleeve,sx=37.9;
  const lab=k==='a'
-  ?`<line class="lead" x1="${X(1)}" y1="${Y(60)}" x2="182" y2="${Y(60)}"/><text x="185" y="${Y(60)+4}">Dip tube</text><line class="lead" x1="${X(30)}" y1="${Y(2)}" x2="182" y2="${Y(22)}"/><text x="185" y="${Y(22)+4}">Flat floor</text><line class="lead" x1="${X(1)}" y1="${Y(5)}" x2="182" y2="${Y(40)}"/><text x="185" y="${Y(40)+4}">Inlet 3 mm up</text>`
-  :`<line class="lead" x1="${X(1)}" y1="${Y(60)}" x2="182" y2="${Y(60)}"/><text x="185" y="${Y(60)+4}">Dip tube</text><line class="lead" x1="${X(20)}" y1="${Y(cone(20))}" x2="182" y2="${Y(40)}"/><text x="185" y="${Y(40)+4}">15° floor</text><line class="lead" x1="${X(31)}" y1="${Y(1)}" x2="182" y2="${Y(22)}"/><text x="185" y="${Y(22)+4}">Edge foot</text><line class="lead" x1="${X(4)}" y1="${Y(1)}" x2="182" y2="${Y(4)}"/><text x="185" y="${Y(4)+4}">Centre sump</text>`;
+  ?L(X(1),Y(60),Y(60),'Dip tube')+L(X(1),Y(5),Y(40),'Inlet 3 mm up')+L(X(30),Y(2),Y(20),'Flat floor')
+  :L(X(1),Y(60),Y(60),'Dip tube')+L(X(20),Y(cone(20)),Y(46),'15° funnel floor')+L(X(33),Y(3),Y(29),'Solid foot')+L(X(38),Y(3),Y(12),'Sleeve to table')+L(X(4),Y(1),Y(-5),'Centre sump');
  svg.innerHTML=`<defs><clipPath id="c${k}"><path d="${inner}"/></clipPath></defs>
  <path class="wall" d="${outer}"/><path class="cav" d="${inner}"/>
- <g clip-path="url(#c${k})"><rect id="q${k}" class="liq" x="0" width="260" y="${BASE}" height="0"/>${pk}</g>
- <line class="gnd" x1="20" x2="180" y1="${BASE+.5}" y2="${BASE+.5}"/>
+ <g clip-path="url(#c${k})"><rect id="q${k}" class="liq" x="0" width="300" y="${BASE}" height="0"/></g>
+ <rect class="slv cut" x="${X(-sx)-1}" y="${Y(150)}" width="2.4" height="${(150-sl)*S}"/><rect class="slv cut" x="${X(sx)-1.4}" y="${Y(150)}" width="2.4" height="${(150-sl)*S}"/>
+ <g class="outv"><path class="wall" d="${outer}"/><rect class="slv" x="${X(-sx)}" y="${Y(150)}" width="${sx*2*S}" height="${(150-sl)*S}" rx="2"/>
+  <rect class="win" x="${X(22)}" y="${Y(150)}" width="${8*S}" height="${(150-sl)*S}"/>
+  <g clip-path="url(#c${k})"><rect id="w${k}" class="liq" x="${X(22)}" width="${8*S}" y="${BASE}" height="0"/></g>
+  <text class="brand" x="${X(-31)}" y="${Y(100)}">Shampoo</text><text class="brand2" x="${X(-31)}" y="${Y(100)+18}">500 mL</text>
+  <text class="brand2" x="${X(-31)}" y="${Y(30)}">${k==='b'?'pumps to the':''}</text><text class="brand2" x="${X(-31)}" y="${Y(30)+14}">${k==='b'?'last drop':''}</text></g>
+ <line class="gnd" x1="16" x2="186" y1="${BASE+.5}" y2="${BASE+.5}"/>
  <g id="p${k}"><rect class="pump" x="${CX-18}" y="${Y(204)}" width="36" height="${8*S}" rx="3"/><rect class="pump" x="${CX-3}" y="${Y(214)}" width="6" height="${10*S}"/><rect class="pump" x="${CX-12}" y="${Y(220)}" width="48" height="${6*S}" rx="3"/></g>
  <rect class="pump" x="${CX-6}" y="${Y(196)}" width="12" height="${30*S}" rx="2"/>
- <line class="tube" x1="${CX}" y1="${Y(166)}" x2="${CX}" y2="${Y(b.inlet)}"/>${lab}`;
+ <line class="tube cut" x1="${CX}" y1="${Y(166)}" x2="${CX}" y2="${Y(b.inlet)}"/>${lab}`;
 }
 const k=document.getElementById('k'),ko=document.getElementById('ko');
+let timer=null;
 function draw(n){
  ko.textContent=n;
  for(const id of['a','b']){
-  const b=B[id],want=FILL-DOSE*n,V=Math.max(b.stop,want),L=level(b,V),ok=want>b.stop;
-  const q=document.getElementById('q'+id);q.setAttribute('y',Y(L));q.setAttribute('height',L*S+2);
+  const b=B[id],want=FILL-DOSE*n,V=Math.max(b.stop,want),Lv=level(b,V),ok=want>b.stop;
+  for(const q of[document.getElementById('q'+id),document.getElementById('w'+id)]){q.setAttribute('y',Y(Lv));q.setAttribute('height',Lv*S+2)}
   document.getElementById('l'+id).textContent=(V>=20?V.toFixed(0):V.toFixed(1))+' mL';
-  const st=document.getElementById('st'+id);st.textContent=ok?'Pumping':'Empty for the pump: '+(V/FILL*100).toFixed(1)+'% stranded';st.className='st '+(ok?'on':'off');
-  document.getElementById('p'+id).setAttribute('transform',ok&&n%2&&n>0&&timer?'translate(0,3)':'');
+  const st=document.getElementById('st'+id);st.textContent=ok?'Pumping':'Pump quits: '+(V/FILL*100).toFixed(2)+'% stranded';st.className='st '+(ok?'on':'off');
+  document.getElementById('p'+id).setAttribute('transform',ok&&n%2&&timer?'translate(0,3)':'');
  }
 }
-let timer=null;
 const run=document.getElementById('run');
 function stop(){clearInterval(timer);timer=null;run.textContent='Run';draw(+k.value)}
 run.addEventListener('click',()=>{if(timer)return stop();if(+k.value>=+k.max)k.value=0;run.textContent='Pause';const fast=matchMedia('(prefers-reduced-motion: reduce)').matches;timer=setInterval(()=>{const v=Math.min(+k.max,+k.value+(fast?10:1));k.value=v;draw(v);if(v>=+k.max)stop()},fast?120:35)});
 document.getElementById('rst').addEventListener('click',()=>{stop();k.value=0;draw(0)});
 k.addEventListener('input',()=>{if(timer)stop();draw(+k.value)});
+const vw=document.getElementById('vw'),stg=document.querySelector('.stage');
+vw.addEventListener('change',()=>stg.classList.toggle('outside',vw.checked));
+stg.classList.toggle('outside',vw.checked);
 draw(+k.value);
 }
+
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
