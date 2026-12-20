@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last-drop pump bottle assessment</title>
+<meta name="claude:search" content="An invention assessment for a pump bottle whose interior floor funnels the last of the shampoo, conditioner, soap or lotion to the dip tube while the outside stays flat. It covers prior-art patents, three design concepts with labelled cross-section drawings, manufacturing, licensing prospects and a go/no-go recommendation. Reads like an engineering and patent due-diligence memo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#e9edf2);--mute:light-dark(#5a6270,#9aa4b2);--line:light-dark(#e3e6ea,#262c35);--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a;--wall:light-dark(#b9c0ca,#4a5361);--cup:light-dark(#ffd36b,#8a6a12);--panel:light-dark(#f4f6f8,#161b22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.58 Figtree,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+a{color:var(--blue)}
+h1,h2,h3{font-weight:800;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,50px)}
+h2{font-size:clamp(26px,3.4vw,36px);margin-top:.2em}
+h3{font-size:20px;margin-top:1.4em}
+p,li{max-width:70ch}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:4px solid var(--ink)}
+nav .scroll{display:flex;gap:4px;white-space:nowrap;padding:8px 0}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;padding:10px 12px;border-radius:999px}
+nav a:hover,nav a:focus-visible{background:var(--panel);outline:2px solid var(--blue)}
+@media(max-width:900px){nav{position:static}}
+header{padding:40px 0 28px}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:36px;align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.verdict{border-left:10px solid var(--red);padding:4px 0 4px 18px;margin:18px 0}
+.verdict strong{display:block;font-size:22px;line-height:1.2;margin-bottom:6px}
+section{padding:44px 0;border-top:4px solid var(--ink);position:relative}
+section::before{content:"";position:absolute;left:0;top:-4px;width:120px;height:4px;background:var(--c,var(--blue))}
+.s1{--c:var(--red)}.s2{--c:var(--blue)}.s3{--c:var(--amber)}.s4{--c:var(--green)}.s5{--c:var(--red)}.s6{--c:var(--blue)}.s7{--c:var(--amber)}.s8{--c:var(--green)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:999px;margin-right:6px;vertical-align:2px}
+.f{background:color-mix(in srgb,var(--green) 18%,transparent);color:light-dark(#00703f,#5fe0a3)}
+.a{background:color-mix(in srgb,var(--amber) 26%,transparent);color:light-dark(#7a5300,#ffd36b)}
+.r{background:color-mix(in srgb,var(--blue) 16%,transparent);color:light-dark(#0a4ad0,#8fb3ff)}
+.u{background:color-mix(in srgb,var(--red) 16%,transparent);color:light-dark(#b01510,#ff8a85)}
+.key{font-size:14px;color:var(--mute);margin:6px 0 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:800;border-bottom:2px solid var(--ink)}
+td:first-child{font-weight:600}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:28px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.card{background:var(--panel);border-radius:14px;padding:18px 20px}
+.card h3{margin-top:0}
+figure{margin:0}
+figure svg{width:100%;height:auto;display:block;color:var(--ink)}
+figcaption{font-size:14px;color:var(--mute);margin-top:6px;max-width:70ch}
+.wall{fill:var(--wall)}.cav{fill:var(--bg)}.liq{fill:var(--blue);fill-opacity:.6}.cup{fill:var(--cup)}
+.pump{fill:var(--ink);fill-opacity:.85}.tube{stroke:var(--ink);stroke-width:4;fill:none;stroke-linecap:butt}
+.lead{stroke:var(--ink);stroke-width:1;fill:none}.flow{stroke:var(--red);stroke-width:2.5;fill:none}
+.ground{stroke:var(--mute);stroke-width:1.5;stroke-dasharray:5 4}
+svg text{font:12.5px Figtree,sans-serif;fill:var(--ink)}svg .t-red{fill:var(--red);font-weight:600}
+.bars{display:grid;gap:10px;margin:16px 0}
+.bar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
+.track{background:var(--panel);border-radius:6px;height:26px;position:relative}
+.fill{position:absolute;top:0;bottom:0;border-radius:6px;background:var(--red)}
+.fill.lo{background:var(--green)}
+.track span{position:absolute;left:8px;top:3px;font-size:13px;font-weight:600;color:var(--ink)}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr)}}
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:12px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;max-width:none}
+.steps li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800}
+.score{display:grid;gap:8px;margin:12px 0}
+.score div{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:12px;font-size:15px}
+.big{font-size:clamp(34px,5vw,52px);font-weight:800;line-height:1}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;margin:20px 0}
+.kpis div{border-top:4px solid var(--c);padding-top:8px}
+.kpis small{display:block;color:var(--mute);font-size:14px}
+ul.src{font-size:14.5px;padding-left:1.1em}ul.src li{margin:4px 0;max-width:none}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+
+<nav><div class="wrap scroll">
+<a href="#verdict">Verdict</a><a href="#patents">1 Patents</a><a href="#concepts">2 Concepts</a><a href="#drawings">3 Drawings</a><a href="#ip">4 Patentability</a><a href="#mfg">5 Manufacturing</a><a href="#market">6 Market</a><a href="#next">7 Recommendation</a><a href="#sources">Sources</a>
+</div></nav>
+
+<header class="wrap" id="verdict">
+<div class="hero">
+<div>
+<h1>The sloped-floor pump bottle is old, unpatentable as stated, and free to use</h1>
+<p>You've found a real problem. Studies measure up to about 26% of hand cream left behind in dip-tube pump bottles. But the core idea (a sloped internal floor draining to a recessed sump under the dip tube, inside a bottle with a flat outer base) is already described in <strong>US 5,366,119</strong> (issued 1994). Several later filings repeat it, including the "Saver bottle" patent US 9,433,958.</p>
+<div class="verdict"><strong>Worth a cheap test phase (under about $500). Don't spend real money on patents or licensing pitches yet.</strong>Only a new technical twist could get a patent: a one-piece moldable base, a self-locating tube seat, or a fix for thick products. Without a patent, a licensing deal is very unlikely.</div>
+<p class="key">Labels used throughout: <span class="tag f">Verified</span> from a cited source · <span class="tag u">Unverified</span> could not be confirmed · <span class="tag a">Assumption</span> engineering estimate · <span class="tag r">Recommendation</span> my judgment.</p>
+</div>
+<figure>
+<svg viewBox="0 -6 560 430" role="img" aria-label="Cross-section of a conventional flat-bottom pump bottle: the dip tube ends a few millimetres above the floor, so a layer of product below the tube inlet cannot be pumped.">
+<defs><clipPath id="c0"><path d="M190,44 L190,85 Q190,113 115,117 L115,395 L305,395 L305,117 Q230,113 230,85 L230,44 Z"/></clipPath></defs>
+<path class="wall" d="M185,44 L185,82 Q185,108 110,112 L110,400 L310,400 L310,112 Q235,108 235,82 L235,44 Z"/>
+<path class="cav" d="M190,44 L190,85 Q190,113 115,117 L115,395 L305,395 L305,117 Q230,113 230,85 L230,44 Z"/>
+<g clip-path="url(#c0)"><rect class="liq" x="110" y="381" width="200" height="20"/><rect class="liq" x="115" y="190" width="3" height="195"/><rect class="liq" x="302" y="190" width="3" height="195"/></g>
+<rect class="pump" x="178" y="24" width="64" height="20" rx="3"/><rect class="pump" x="205" y="8" width="10" height="16"/><rect class="pump" x="192" y="0" width="84" height="11" rx="3"/><rect class="pump" x="200" y="44" width="20" height="62" rx="3"/>
+<line class="tube" x1="210" y1="106" x2="210" y2="374"/>
+<path class="lead" d="M242,30 L330,30"/><text x="336" y="34">Pump, collar and chamber</text>
+<path class="lead" d="M212,220 L330,220"/><text x="336" y="224">Dip tube</text>
+<path class="lead" d="M310,150 L330,150"/><text x="336" y="154">Exterior wall</text>
+<path class="lead" d="M304,300 L330,300"/><text x="336" y="304">Film on walls (no floor shape recovers it)</text>
+<path class="lead" d="M212,374 L330,350"/><text x="336" y="354" class="t-red">Inlet above liquid: pump draws air</text>
+<path class="lead" d="M280,390 L330,388"/><text x="336" y="392">Stranded layer across the whole floor</text>
+<path class="lead" d="M300,400 L330,414"/><text x="336" y="418">Flat floor = flat base</text>
+</svg>
+<figcaption>Today's problem. The tube has to stop short of the floor or its end seals against it (<a href="https://www.berlinpackaging.com/insights/measuring-cutting-your-dip-tube-for-optimal-dispensing">Berlin Packaging</a>), so a full-width layer of product stays below the inlet.</figcaption>
+</figure>
+</div>
+<div class="kpis">
+<div style="--c:var(--red)"><span class="big">≤26%</span><small>Hand cream left in dip-tube pump bottles (MDPI <i>Sustainability</i>, 2025) <span class="tag f">Verified</span></small></div>
+<div style="--c:var(--green)"><span class="big">&lt;1%</span><small>Same products in jars and airless pumps, the main competing fix <span class="tag f">Verified</span></small></div>
+<div style="--c:var(--amber)"><span class="big">1994</span><small>Issue year of US 5,366,119: sloped internal base, recessed sump, flat outer base <span class="tag f">Verified</span></small></div>
+<div style="--c:var(--blue)"><span class="big">?</span><small>Legal status of US 9,433,958: could not be retrieved in this research <span class="tag u">Unverified</span></small></div>
+</div>
+</header>
+
+<section class="s1" id="patents"><div class="wrap">
+<h2>1. Your concept is already in the patent record, many times over</h2>
+<p>The search found at least nine patent documents that disclose a floor sloping or funnelling to a low point where the dip tube sits. One of them (Kline, US 5,366,119) describes your exact configuration: a sloped internal base, a recessed sump, a flat external base, and the draw tube seated in the sump. It's from the early 1990s, so it has expired. Anyone may use what it discloses, and nobody can patent it again.</p>
+
+<h3>US 9,433,958 "Saver bottle": what is known</h3>
+<div class="grid2">
+<div>
+<table>
+<tr><th>Item</th><th>Finding</th></tr>
+<tr><td>Identity</td><td>US 9,433,958 B2, "Saver bottle". Application 14/444,639, published as US 2016/0022096 A1. Chinese counterpart CN 205366481 U. <span class="tag f">Verified</span></td></tr>
+<tr><td>What it discloses</td><td>A sump, a sloped internal lower surface, a pump operated from outside, and a suction straw whose end can flare into a "suction bell" sitting above or partly inside the sump. Elliptical and ovoid body variants, and single- or multi-layer walls. <span class="tag f">Verified</span></td></tr>
+<tr><td>Dates</td><td>Filed about July 2014 and granted about 6 Sep 2016. Both are inferred from the publication date and the patent number series. <span class="tag a">Assumption</span></td></tr>
+<tr><td>Legal status</td><td><strong>Not confirmed.</strong> Google Patents, USPTO Patent Center, Justia and FreePatentsOnline were all unreachable from this research environment, and web searches returned no status record. <span class="tag u">Unverified</span></td></tr>
+<tr><td>Inventor, assignee, claim 1</td><td>Not retrieved. <span class="tag u">Unverified</span></td></tr>
+</table>
+</div>
+<div class="card">
+<h3>How to settle the status yourself (15 minutes, free)</h3>
+<ol>
+<li>Open <a href="https://patents.google.com/patent/US9433958">Google Patents, US9433958</a>. Read "Legal status" and the events timeline. "Expired – Fee Related" means a maintenance fee went unpaid.</li>
+<li>Confirm in USPTO Patent Center (search 14/444,639, then the "Fees" view) or the USPTO <a href="https://www.uspto.gov/patents/maintain">maintenance-fee lookup</a>.</li>
+<li>If it was granted in Sep 2016, the fee deadlines were: 3.5-year fee by 6 Mar 2020 (6-month surcharge grace to 6 Sep 2020), 7.5-year fee by 6 Mar 2024, 11.5-year fee by 6 Mar 2028. If every fee is paid, it runs to about July 2034 plus any term adjustment. <span class="tag a">Assumption</span> based on standard fee rules</li>
+<li><strong>Revival:</strong> the USPTO can accept a late fee and reinstate a lapsed patent if the delay was "unintentional" (<a href="https://www.uspto.gov/web/offices/pac/mpep/s2590.html">MPEP 2590</a>). Under 35 U.S.C. 41(c), anyone who started using the invention while it was lapsed may get "intervening rights". Look for a "petition to accept delayed payment" in the file history. <span class="tag f">Verified</span> (that revival exists) · <span class="tag a">Assumption</span> (how intervening rights would apply here)</li>
+</ol>
+<p><strong>Why this matters less than you think:</strong> Kline (1994) predates it, so any valid '958 claims must be narrower than "sloped floor + sump + straw". The narrow element is most likely something like the flared bell inlet. If you avoid copying its specific claimed features, it is unlikely to block you even if it's in force. Have this confirmed against the actual claims. <span class="tag r">Recommendation</span></p>
+</div>
+</div>
+
+<h3>Prior art map</h3>
+<p class="key">The status of everything below except Kline (expired by age) was not verified. Each one is prior art either way: an expired patent still prevents anyone from patenting what it discloses.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Document</th><th>What it shows</th><th>Overlap with your concept</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td><a href="https://patents.google.com/patent/US5366119">US 5,366,119</a> (Kline, 1994)</td><td>Dispenser bottle whose internal base slopes inward to a recessed sump. The sloped base is set into a flat external base and held with adhesive. The draw tube end is shaped to fit the sump, and slotted.</td><td><strong>Essentially identical</strong> to points 1–5 of your concept</td><td>Expired by age <span class="tag a">Assumption</span></td></tr>
+<tr><td><a href="https://patents.google.com/patent/US9433958">US 9,433,958</a></td><td>Sloped internal lower surface to a central sump, plus a straw with a flared bell</td><td>Very high</td><td><span class="tag u">Unverified</span></td></tr>
+<tr><td><a href="https://patents.google.com/patent/US20070181605">US 2007/0181605 A1</a></td><td>Sloped internal base ending in a recessed sump, with the dip tube seated in it. Cites Kline and criticises the double-base cost.</td><td>Very high. It also confirms the cost problem of double bases</td><td>Application, grant <span class="tag u">Unverified</span></td></tr>
+<tr><td><a href="https://patents.google.com/patent/EP2737821A1/en">EP 2737821 A1</a></td><td>Channel-shaped deepening in the bottle bottom, so the pump dip tube reaches a very low point</td><td>High (Concept B)</td><td><span class="tag u">Unverified</span></td></tr>
+<tr><td><a href="https://patents.google.com/patent/WO2004062711A2/en">WO 2004/062711 A2</a></td><td>Nasal pump bottle with a concave or sloped floor and a collection well under the dip tube</td><td>High (Concept A)</td><td><span class="tag u">Unverified</span></td></tr>
+<tr><td><a href="https://brevets-patents.ic.gc.ca/opic-cipo/cpd/eng/patent/2506145/summary.html">CA 2,506,145</a></td><td>Converging walls forming a conical funnel to an interior sump, including a four-sided version</td><td>High (rectangular bottles)</td><td><span class="tag u">Unverified</span></td></tr>
+<tr><td><a href="https://patents.google.com/patent/US20100288794A1/en">US 2010/0288794</a>, <a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/8181831">US 8,181,831</a>, <a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/8727184">US 8,727,184</a></td><td>Conical floor projection draining to a perimeter gutter, with a rotatable dip tube that sweeps the gutter</td><td>Medium (the inverse geometry)</td><td><span class="tag u">Unverified</span></td></tr>
+<tr><td><a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5464129">US 5,464,129</a></td><td>Pump spray bottle with a tapered base sloping to a side low point. The dip tube is held in a side-wall channel or clips.</td><td>High for any off-centre sump idea</td><td>Likely expired by age <span class="tag a">Assumption</span></td></tr>
+<tr><td>US 4,470,526 (cited in <a href="https://patents.justia.com/patent/20110101034">US 2011/0101034</a>)</td><td>Sloped bottom with the feed tube at the lowest point. The citing application adds an angled baffle that steers fluid to a corner.</td><td>Medium–high</td><td>4,470,526 expired by age <span class="tag a">Assumption</span></td></tr>
+<tr><td><a href="https://uspto.report/patent/grant/8,322,576">US 8,322,576</a></td><td>Spray bottle reservoir. It describes earlier sloped-interior bottles as known art.</td><td>Medium</td><td><span class="tag u">Unverified</span></td></tr>
+<tr><td><a href="https://uspto.report/patent/app/20140061253">US 2014/0061253</a> (cites US 5,875,940, 6,059,152)</td><td>Dip-tube guides built into the container to position the tube for maximum extraction</td><td>Relevant to any "tube-locating" improvement</td><td><span class="tag u">Unverified</span></td></tr>
+<tr><td><a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6779693">US 6,779,693</a>, <a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6264073">US 6,264,073</a>, <a href="https://patents.justia.com/patent/20150321209">US 2015/0321209</a></td><td>Weighted, flexible and extendable dip tubes that keep the inlet in the remaining liquid</td><td>Competing approach (fixes the tube, not the bottle)</td><td><span class="tag u">Unverified</span></td></tr>
+<tr><td><a href="https://www.freepatentsonline.com/8839992.html">US 8,839,992</a> / <a href="https://patents.google.com/patent/US20100096415A1/en">US 2010/0096415</a> (Clorox)</td><td>Bottle with a dip tube moulded into the bottle wall</td><td>Relevant if you integrate the tube into the bottle</td><td><span class="tag u">Unverified</span></td></tr>
+</tbody>
+</table>
+</div>
+<p class="key">Wider search: USPC class 222/377 "Inlet trap (e.g., sump)" (<a href="https://patents.justia.com/patents-by-us-classification/222/377">Justia list</a>) and CPC B05B 11/ and B65D 47/, 83/ hold dozens more. A professional search should cover CN utility models too. Chinese filers produce many low-cost bottle variants.</p>
+
+<h3>Already claimed or disclosed vs. still open</h3>
+<div class="grid2">
+<div class="card"><h3>Already in the public record (not patentable by you)</h3>
+<ul><li>Sloped, conical or bowl-shaped internal floor draining to a low point</li><li>A recessed sump with the dip tube seated in it</li><li>Flat external base with a separate sloped internal base (Kline)</li><li>Tube end shaped or slotted to fit the sump (Kline); flared inlet ('958)</li><li>Off-centre low points with side-held dip tubes (5,464,129)</li><li>Weighted, flexible and extended dip tubes</li><li>Four-sided funnel floors for rectangular bottles (CA 2,506,145)</li></ul></div>
+<div class="card"><h3>Where real openings may exist <span class="tag r">Recommendation</span></h3>
+<ul><li>A <strong>one-piece, single-shell blow-moulded</strong> base that stands flat yet has a central low point (Concept C). The prior art found here relies on a double base, solid floors or adhesive.</li><li>A <strong>tolerance-proof tube seat</strong> that reliably captures a cut dip tube despite ±2–4 mm height stack-up, without sealing off flow</li><li>Geometry tuned for <strong>yield-stress products</strong> (lotion, conditioner), where gravity alone fails</li><li><strong>Mono-material, recyclable</strong> two-piece bases (no adhesive), relevant to EU packaging rules</li><li>Each needs its own prior-art search. None is confirmed novel.</li></ul></div>
+</div>
+</div></section>
+
+<section class="s2" id="concepts"><div class="wrap">
+<h2>2. Three design concepts, ranked by how manufacturable they are</h2>
+<p>One hard physical constraint drives everything here. <strong>A blow-moulded bottle is a thin shell of nearly even thickness, so its inside floor follows its outside floor.</strong> If the outside is flat, the inside is flat. A funnel inside a flat-standing bottle therefore needs one of three things: a second part (base cup or false floor), a thick solid floor (injection moulding), or a cleverer single-shell profile. Each concept below takes one of those routes. <span class="tag a">Assumption</span> standard blow-moulding behaviour; see section 5.</p>
+
+<h3>The thick-product problem (it applies to every concept)</h3>
+<p>Lotions and many conditioners are <em>yield-stress</em> fluids. They don't flow at all until gravity overcomes a threshold. A rough check: a residual layer of thickness <i>h</i> on a slope of angle θ flows only if ρ·g·h·sinθ is greater than the yield stress τ<sub>y</sub>. For a 5 mm layer on a 20° slope that driving stress is about 17 Pa. Typical lotions and conditioners are often quoted at tens of Pa or more. <span class="tag a">Assumption</span> typical ranges, not measured here. <strong>Conclusion: a sloped floor helps shampoo, body wash and liquid soap a lot. It may barely help thick lotion and conditioner unless the bottle sits warm or inverted, or the slope is steep.</strong> Unfortunately those thick products are where the measured waste is worst. Test this first.</p>
+
+<div class="grid3" style="margin-top:20px">
+<div class="card">
+<h3>Concept A: Bowl floor + snap-on base cup</h3>
+<p><b>How it works.</b> The blow-moulded body has a rounded, bowl-shaped bottom (lowest at the centre). A separate injection-moulded cup or skirt snaps over it and gives the flat, stable exterior. Old 2-litre soda bottles with base cups used the same idea.</p>
+<p><b>Straw.</b> Centred by the neck. The tube is cut to stop 3–6 mm above the bowl's lowest point. The curved floor guides a slightly long tube to the centre.</p>
+<p><b>Thick products.</b> Bowl walls are steep near the edge but flat near the centre, so thick product stalls there. Moderate help.</p>
+<p><b>Pros.</b> Simple body mould. The cup can carry the branding colour. Works on PET or HDPE.</p>
+<p><b>Cons.</b> A second part plus an assembly step. Loses about 3–5% internal volume at the same outer height. Water can collect under the cup in the shower. A cup in a different plastic can hurt recyclability.</p>
+<p><b>Cost.</b> New body mould plus a cup tool (often $20k–$80k each for multi-cavity production) and about 1–3¢ more per unit for the cup and assembly. <span class="tag a">Assumption</span> industry ballpark, get supplier quotes</p>
+</div>
+<div class="card">
+<h3>Concept B: Shallow cone floor + small sump well</h3>
+<p><b>How it works.</b> A shallow cone of about 8–12° drains into a small cylindrical well (Ø 12–14 mm, 6–10 mm deep) at the centre. The flat exterior comes from a solid moulded floor (injection-moulded or heavy-base PET bottles) or from a base cup.</p>
+<p><b>Straw.</b> The tube drops into the well. Small stand-off ribs in the well stop the cut end from sealing against the floor. The well must be wider than the tube's position tolerance.</p>
+<p><b>Thick products.</b> Best of the three, because the well holds a deep, compact pool the inlet stays submerged in. Thick product on the cone still stalls.</p>
+<p><b>Pros.</b> Smallest residual (about the well's volume, roughly 1 mL). The well also centres the tube. Closest to your original idea.</p>
+<p><b>Cons.</b> This is the most heavily disclosed geometry (Kline, US 2007/0181605, '958, EP 2737821). A solid floor adds plastic weight and cooling time. Dirt and shower mould can sit in the well if refilled.</p>
+<p><b>Cost.</b> Solid-floor injection-moulded bottles cost several times more per unit than blow-moulded HDPE. Realistic only for premium cosmetics. The base-cup version costs about the same as Concept A. <span class="tag a">Assumption</span></p>
+</div>
+<div class="card">
+<h3>Concept C: One-piece "rim-and-centre-foot" base</h3>
+<p><b>How it works.</b> A single blow-moulded shell stands on two coplanar contacts: a thin perimeter rim and a small centre foot. Just inside the rim, a low ridge (6–10 mm) splits the floor into two zones. Everything inside the ridge slopes down to the centre foot, which forms the sump. Only the narrow strip outside the ridge drains to the rim groove. Seen from the side, the bottle stands flat.</p>
+<p><b>Straw.</b> Centred, dropping into the centre-foot sump. In PET stretch-blow, the centre is the preform gate, a naturally thick, stiff spot. In extrusion blow moulding (HDPE), the parison pinch-off seam crosses the centre, so the sump must tolerate the seam.</p>
+<p><b>Thick products.</b> Same as B inside the ridge. A small amount (est. under 1 mL) stays in the rim groove.</p>
+<p><b>Pros.</b> <strong>No extra parts and no extra plastic.</strong> It can usually be made by swapping the base insert in an existing blow mould. It's mono-material and recyclable. This is the best basis for a patent claim.</p>
+<p><b>Cons.</b> Deep base features thin out in blow moulding, so it needs process tuning. Stability depends on rim flatness. Novelty is <span class="tag u">Unverified</span>. It needs its own search, because "inverted punt" and footed bases exist in beverage bottles.</p>
+<p><b>Cost.</b> A new base insert (often a few thousand dollars on an existing mould) and roughly zero change in unit cost. <span class="tag a">Assumption</span></p>
+</div>
+</div>
+</div></section>
+
+<section class="s3" id="drawings"><div class="wrap">
+<h2>3. Cross-sections: where the last product goes in each design</h2>
+<p>All drawings are schematic and roughly to scale for a 500 mL, Ø 70 mm bottle. Grey is plastic, blue is product, red arrows are gravity flow, and amber is a separate part. A spec sheet for each concept follows the drawings.</p>
+<div class="grid2">
+
+<figure>
+<svg viewBox="0 -6 560 430" role="img" aria-label="Concept A cross-section: a bowl-shaped bottle bottom with a separate flat base cup underneath, an air gap between them, and residual product pooling at the bowl centre around the dip tube inlet.">
+<defs><clipPath id="cA"><path d="M190,44 L190,85 Q190,113 115,117 L115,345 Q210,416 305,345 L305,117 Q230,113 230,85 L230,44 Z"/></clipPath>
+<marker id="mA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#e6261f"/></marker></defs>
+<path class="cup" d="M104,336 L104,406 L316,406 L316,336 L310,336 L310,400 L110,400 L110,336 Z"/>
+<path class="wall" d="M185,44 L185,82 Q185,108 110,112 L110,345 Q210,425 310,345 L310,112 Q235,108 235,82 L235,44 Z"/>
+<path class="cav" d="M190,44 L190,85 Q190,113 115,117 L115,345 Q210,416 305,345 L305,117 Q230,113 230,85 L230,44 Z"/>
+<g clip-path="url(#cA)"><rect class="liq" x="110" y="366" width="200" height="40"/></g>
+<rect class="pump" x="178" y="24" width="64" height="20" rx="3"/><rect class="pump" x="205" y="8" width="10" height="16"/><rect class="pump" x="192" y="0" width="84" height="11" rx="3"/><rect class="pump" x="200" y="44" width="20" height="62" rx="3"/>
+<line class="tube" x1="210" y1="106" x2="210" y2="375"/>
+<path class="flow" d="M132,352 Q160,366 186,371" marker-end="url(#mA)"/><path class="flow" d="M288,352 Q260,366 234,371" marker-end="url(#mA)"/>
+<path class="lead" d="M212,220 L330,220"/><text x="336" y="224">Dip tube, centred by neck</text>
+<path class="lead" d="M310,200 L330,190"/><text x="336" y="194">Exterior wall</text>
+<path class="lead" d="M298,355 L330,318"/><text x="336" y="322">Bowl-shaped interior floor</text>
+<path class="lead" d="M212,378 L330,346"/><text x="336" y="350" class="t-red">Collection point, inlet ~5 mm up</text>
+<path class="lead" d="M270,392 L330,372"/><text x="336" y="376">Air gap (not product)</text>
+<path class="lead" d="M316,404 L330,400"/><text x="336" y="404">Snap-on base cup: flat exterior</text>
+</svg>
+<figcaption><b>Concept A.</b> The bowl bottom drains to the centre. A second part supplies the flat footprint.</figcaption>
+</figure>
+
+<figure>
+<svg viewBox="0 -6 560 430" role="img" aria-label="Concept B cross-section: an 11 degree cone floor sloping into a small central sump well, with stand-off ribs; the dip tube sits inside the well, and a solid moulded floor gives a flat exterior base.">
+<defs><clipPath id="cB"><path d="M190,44 L190,85 Q190,113 115,117 L115,372 L197,388 L197,402 L223,402 L223,388 L305,372 L305,117 Q230,113 230,85 L230,44 Z"/></clipPath>
+<marker id="mB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#e6261f"/></marker></defs>
+<path class="wall" d="M185,44 L185,82 Q185,108 110,112 L110,410 L310,410 L310,112 Q235,108 235,82 L235,44 Z"/>
+<path class="cav" d="M190,44 L190,85 Q190,113 115,117 L115,372 L197,388 L197,402 L223,402 L223,388 L305,372 L305,117 Q230,113 230,85 L230,44 Z"/>
+<g clip-path="url(#cB)"><rect class="liq" x="110" y="385" width="200" height="30"/></g>
+<rect class="wall" x="199" y="396" width="3" height="6"/><rect class="wall" x="218" y="396" width="3" height="6"/>
+<rect class="pump" x="178" y="24" width="64" height="20" rx="3"/><rect class="pump" x="205" y="8" width="10" height="16"/><rect class="pump" x="192" y="0" width="84" height="11" rx="3"/><rect class="pump" x="200" y="44" width="20" height="62" rx="3"/>
+<line class="tube" x1="210" y1="106" x2="210" y2="397"/>
+<path class="flow" d="M130,370 L188,383" marker-end="url(#mB)"/><path class="flow" d="M290,370 L232,383" marker-end="url(#mB)"/>
+<path class="lead" d="M212,220 L330,220"/><text x="336" y="224">Dip tube reaches into well</text>
+<path class="lead" d="M300,372 L330,330"/><text x="336" y="334">Cone floor, ~11°</text>
+<path class="lead" d="M223,394 L330,354"/><text x="336" y="358" class="t-red">Sump well Ø12–14 mm (~1 mL)</text>
+<path class="lead" d="M220,400 L330,378"/><text x="336" y="382">Stand-off ribs stop tube sealing</text>
+<path class="lead" d="M290,400 L330,400"/><text x="336" y="404">Solid moulded floor</text>
+<path class="lead" d="M300,410 L330,420"/><text x="336" y="424">Flat exterior base</text>
+</svg>
+<figcaption><b>Concept B.</b> A shallow cone feeds a small, deep well, so the inlet stays covered until about 1 mL remains (low-viscosity products).</figcaption>
+</figure>
+
+<figure>
+<svg viewBox="0 -6 560 430" role="img" aria-label="Concept C cross-section: a single thin plastic shell that stands on a perimeter rim and a central foot at the same level; a ridge just inside the rim sends product inward to the centre foot sump where the dip tube sits, leaving only a tiny amount in the rim groove.">
+<defs><clipPath id="cC"><path d="M190,44 L190,85 Q190,113 115,117 L115,401 L121,401 L133,378 L202,401 L218,401 L287,378 L299,401 L305,401 L305,117 Q230,113 230,85 L230,44 Z"/></clipPath>
+<marker id="mC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#e6261f"/></marker></defs>
+<path class="wall" d="M185,44 L185,82 Q185,108 110,112 L110,406 L124,406 L134,386 L200,406 L220,406 L286,386 L296,406 L310,406 L310,112 Q235,108 235,82 L235,44 Z"/>
+<path class="cav" d="M190,44 L190,85 Q190,113 115,117 L115,401 L121,401 L133,378 L202,401 L218,401 L287,378 L299,401 L305,401 L305,117 Q230,113 230,85 L230,44 Z"/>
+<g clip-path="url(#cC)"><rect class="liq" x="110" y="392" width="200" height="20"/></g>
+<line class="ground" x1="80" y1="407" x2="330" y2="407"/>
+<rect class="pump" x="178" y="24" width="64" height="20" rx="3"/><rect class="pump" x="205" y="8" width="10" height="16"/><rect class="pump" x="192" y="0" width="84" height="11" rx="3"/><rect class="pump" x="200" y="44" width="20" height="62" rx="3"/>
+<line class="tube" x1="210" y1="106" x2="210" y2="397"/>
+<path class="flow" d="M142,382 L184,394" marker-end="url(#mC)"/><path class="flow" d="M278,382 L236,394" marker-end="url(#mC)"/>
+<path class="lead" d="M212,220 L330,220"/><text x="336" y="224">Dip tube into centre foot</text>
+<path class="lead" d="M310,250 L330,250"/><text x="336" y="254">Single thin shell, no added parts</text>
+<path class="lead" d="M287,380 L330,326"/><text x="336" y="330">Internal ridge splits the catchment</text>
+<path class="lead" d="M218,398 L330,350"/><text x="336" y="354" class="t-red">Centre foot = sump</text>
+<path class="lead" d="M302,399 L330,376"/><text x="336" y="380">Rim groove: small residue (&lt;1 mL est.)</text>
+<path class="lead" d="M310,407 L330,404"/><text x="336" y="408">Standing rim (flat exterior look)</text>
+<text x="84" y="422" style="fill:var(--mute)">standing plane: rim and centre foot coplanar</text>
+</svg>
+<figcaption><b>Concept C.</b> A one-piece shell that stands flat and still has a central low point. It's the most manufacturable route and the best basis for a patent claim, but it needs its own novelty search.</figcaption>
+</figure>
+
+<div class="card">
+<h3>Spec sheet (starting values to prototype)</h3>
+<div class="scroll"><table>
+<tr><th>Parameter</th><th>A</th><th>B</th><th>C</th></tr>
+<tr><td>Floor slope</td><td>Bowl, R ≈ 60–80 mm</td><td>Cone 8–12°</td><td>Cone 15–20° inside ridge</td></tr>
+<tr><td>Low point</td><td>Bowl bottom</td><td>Well Ø 12–14, depth 6–10 mm</td><td>Centre foot Ø 10–14 mm</td></tr>
+<tr><td>Tube inlet gap</td><td>3–6 mm above bottom</td><td>Rests on stand-off ribs</td><td>2–4 mm above foot</td></tr>
+<tr><td>Est. residual (shampoo)*</td><td>2–4 mL</td><td>~1 mL</td><td>1–2 mL</td></tr>
+<tr><td>Volume lost vs. flat (same height)*</td><td>~15–25 mL (3–5%)</td><td>~10–20 mL</td><td>~8–15 mL</td></tr>
+<tr><td>Extra parts</td><td>Base cup</td><td>None or base cup</td><td>None</td></tr>
+<tr><td>Process</td><td>EBM / ISBM + cup</td><td>Injection moulding or ISBM heavy base</td><td>EBM (HDPE) or ISBM (PET)</td></tr>
+</table></div>
+<p class="key">* <span class="tag a">Assumption</span> geometry estimates for a 500 mL, Ø 70 mm bottle. A flat-floor bottle with a 3 mm tube gap strands about 11.5 mL of free liquid (π·35²·3 mm³) plus the film on the walls. Volume lost to a cone of depth h is ⅔·πr²h, so a 10 mm deep cone at r = 35 mm loses about 26 mL.</p>
+</div>
+</div>
+</div></section>
+
+<section class="s4" id="ip"><div class="wrap">
+<h2>4. Patentability means a real technical step, not a new shape</h2>
+<div class="grid2">
+<div>
+<h3>Patentability vs. freedom to operate</h3>
+<p><b>Patentability</b> asks whether <em>you</em> can get a patent. The claimed invention must be new and non-obvious against <em>all</em> prior art, expired or not, anywhere in the world. Kline 1994 makes the basic concept unpatentable.</p>
+<p><b>Freedom to operate (FTO)</b> asks whether you can <em>sell</em> it without infringing someone's <em>in-force</em> claims in the country where you sell. Expired patents can't block you. Only live claims matter, and only if your product contains every element of a claim.</p>
+<p>The two are independent. Here, <strong>FTO for the basic concept looks good, because the foundational art is expired. Patentability of the basic concept looks poor.</strong> That combination is good for a manufacturer who just wants to make it, and bad for an inventor who wants to license it. <span class="tag r">Recommendation</span> have a patent attorney run a formal FTO check against live claims ('958 included) before any launch.</p>
+<p>Design patents (ornamental appearance only) are available and cheap, but anyone can avoid one by changing the look. They have little licensing value.</p>
+</div>
+<div>
+<h3>Directions that could support a new application <span class="tag r">Recommendation</span></h3>
+<ol>
+<li><b>Single-shell flat-standing sump base (Concept C).</b> Claim the coplanar rim and centre foot, the catchment-dividing ridge and the area ratio that sends most of the floor to the centre, plus its use with a pump dip tube. The prior art found relies on second parts, adhesive or solid floors.</li>
+<li><b>Tolerance-capturing tube seat.</b> A conical capture throat in the sump plus a slightly overlength, compliant dip tube that self-centres and bottoms on flow-preserving ribs. That removes the need to cut tubes to exact length, which pump suppliers care about. Kline's matched tube end and the tube-guide art (US 5,875,940) are the hurdles.</li>
+<li><b>Yield-stress-aware floor.</b> A slope and surface (texture or low-energy coating) specified by product rheology, with test data showing recovery of thick lotions. Data showing an unexpected result is what persuades examiners.</li>
+<li><b>Mono-material snap base without adhesive</b> that also vents and drains shower water. It fixes the known drawbacks of Kline's adhesive double base and of base cups.</li>
+<li><b>Sump that keeps the pump primed.</b> Pumps sputter when the inlet sucks air. A geometry or foot valve that keeps the inlet submerged until the sump is empty could be claimed as a pump-and-bottle system.</li>
+</ol>
+<p>Each needs a search before filing. A different curve, angle or sump diameter on its own will almost certainly be rejected as obvious.</p>
+</div>
+</div>
+</div></section>
+
+<section class="s5" id="mfg"><div class="wrap">
+<h2>5. Manufacturing: the base insert is cheap, a second part is not</h2>
+<div class="grid2">
+<div>
+<table class="stack">
+<thead><tr><th>Process</th><th>Typical use</th><th>Fit for this idea</th></tr></thead>
+<tbody>
+<tr><td>Extrusion blow moulding (EBM)</td><td>HDPE and PP shampoo, conditioner, lotion and soap bottles, especially oval and rectangular</td><td>Good for C and for A's body. The wall follows the mould, so the floor shape is the outside shape. The pinch-off seam crosses the base centre, right where the sump sits. Base thickness is hard to control (<a href="https://patentimages.storage.googleapis.com/01/6d/52/f843efbe3d7c68/US6672470.pdf">US 6,672,470</a> notes base-thickness difficulty).</td></tr>
+<tr><td>Injection stretch blow moulding (ISBM)</td><td>PET clear bottles, mostly round</td><td>Good for C. The centre gate is a thick, stiff natural foot. Push-up regions run thick (<a href="https://patentimages.storage.googleapis.com/01/6d/52/f843efbe3d7c68/US6672470.pdf">same source</a>). Rectangular PET is harder.</td></tr>
+<tr><td>Injection moulding</td><td>Thick-walled premium jars and bottles (PETG, PP, acrylic)</td><td>The only process that gives a solid shaped floor (B) in one part. Higher cost per unit.</td></tr>
+<tr><td>Two-part assembly</td><td>Base cups, inner false floors (Kline)</td><td>Works (A, B), but adds a part, assembly and recycling questions. US 2007/0181605 criticises exactly this cost.</td></tr>
+</tbody>
+</table>
+</div>
+<div>
+<h3>Pump compatibility</h3>
+<p>All three concepts use standard neck finishes (e.g. 24/410, 28/410) and stock lotion pumps. Only the dip tube length changes, and pump suppliers already cut tubes to order (<a href="https://www.berlinpackaging.com/insights/measuring-cutting-your-dip-tube-for-optimal-dispensing">Berlin Packaging</a>). <span class="tag f">Verified</span> (custom tube cutting) · <span class="tag a">Assumption</span> (no other change needed)</p>
+<p><b>The hidden risk is tolerance stack-up.</b> Bottle height, neck finish, pump seating depth, tube cut length and tube curl together can add up to several millimetres. A 12 mm sump must still catch the tube at the worst case. B and C need a sump wide or conical enough to absorb that. Thick products also call for wider-bore tubes (<a href="https://www.oberk.com/packaging-crash-course/pump-output-consistency">Oberk</a>).</p>
+<h3>Volume and line integration</h3>
+<p>Every concept removes some interior volume at the same outer size (est. 2–5%). Brands will make the bottle slightly taller or accept a slightly lower fill. Concept C slots into existing EBM and ISBM lines with a new base insert and fill-height re-validation. A needs a cup-application station. B needs an injection-moulding supplier. Filling, capping and labelling don't change. <span class="tag a">Assumption</span> confirm with a moulder</p>
+</div>
+</div>
+</div></section>
+
+<section class="s6" id="market"><div class="wrap">
+<h2>6. The market problem is real, but buyers pay for patents and data, not ideas</h2>
+<div class="grid2">
+<div>
+<h3>How much product gets stranded</h3>
+<div class="bars">
+<div class="bar"><span>Hand cream, dip-tube pump (max)</span><div class="track"><div class="fill" style="width:89%"></div><span>up to ~26%</span></div></div>
+<div class="bar"><span>Skin lotion, pump (secondhand)</span><div class="track"><div class="fill" style="width:83%"></div><span>17–25%</span></div></div>
+<div class="bar"><span>Liquid detergent (secondhand)</span><div class="track"><div class="fill" style="width:53%"></div><span>7–16%</span></div></div>
+<div class="bar"><span>Hand cream, jar or airless pump</span><div class="track"><div class="fill lo" style="width:3.3%"></div><span>&lt;1%</span></div></div>
+</div>
+<p class="key">Bars are drawn on a 0–30% scale. Row 1 and row 4 come from <a href="https://mdpi.com/2071-1050/17/3/1056">MDPI <i>Sustainability</i> 17(3):1056</a> (2025, DACH-market products), also reported by <a href="https://www.tribuneindia.com/news/in-depth/paying-for-what-you-dont-get-in-the-end">Tribune India</a> <span class="tag f">Verified</span>. Rows 2–3 are Consumer Reports figures quoted secondhand in US patent backgrounds found by the search (<a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/9248937">e.g. US 9,248,937</a>). The original report wasn't seen. <span class="tag u">Unverified</span></p>
+<p><b>A critical point:</b> much of that residue is thick product clinging to walls, which floor geometry can't recover. Airless pumps already reach under 1% and are the established premium answer. For thin products (shampoo, soap) the stranded amount is smaller, so the benefit per bottle is smaller too.</p>
+</div>
+<div>
+<h3>Why a company might or might not care</h3>
+<ul>
+<li><b>For:</b> EU Regulation 2025/40 (PPWR) is tightening packaging rules, and cosmetics may later get specific empty-space ratios (<a href="https://cosmeticseurope.eu/policy-corner/packaging-and-packaging-waste-regulation-ppwr/">Cosmetics Europe</a>, <a href="https://www.lw.com/en/insights/european-packaging-and-packaging-waste-regulation-summary-of-provisions-and-new-guidance">Latham &amp; Watkins</a>). No adopted "emptiability" rule for cosmetics was found. <span class="tag u">Unverified</span></li>
+<li><b>For:</b> "Use every drop" is a cheap sustainability and value claim. Consumers do complain publicly (<a href="https://www.yahoo.com/lifestyle/cunning-redditor-calls-manufacturer-cutting-113000079.html">example</a>).</li>
+<li><b>Against:</b> stranded product means consumers buy replacements sooner. Brands have little financial reason to fix it without pressure. <span class="tag a">Assumption</span></li>
+<li><b>Against:</b> any company can already use the expired-art version for free. Without your own patent there is nothing to license.</li>
+<li><b>Against:</b> changing a high-volume bottle means re-qualifying moulds, fill lines and shelf-life testing. Any gain must pay for that.</li>
+</ul>
+<p>Market size: lotion pump estimates for 2025 range from about $1.9B (<a href="https://www.futuremarketinsights.com/reports/lotion-pump-market">FMI</a>) to $3.5B (<a href="https://www.gminsights.com/industry-analysis/lotion-pump-market">GMI</a>), and wider "pumps &amp; dispensers" estimates exist (<a href="https://www.mordorintelligence.com/industry-reports/global-packaging-pumps-and-dispensers-market">Mordor</a>). These are paywalled analyst figures with inconsistent definitions. Treat them as orders of magnitude.</p>
+</div>
+</div>
+
+<h3>Who to approach, in order of fit <span class="tag r">Recommendation</span></h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Target</th><th>Examples</th><th>Why they might care</th><th>Reality check</th></tr></thead>
+<tbody>
+<tr><td>Packaging suppliers and distributors</td><td>ALPLA, Amcor (incl. former Berry Global), Silgan Dispensing, AptarGroup, TricorBraun, Berlin Packaging</td><td>They sell bottle and pump systems to hundreds of brands. A "high-evacuation" stock bottle is a selling point. They own moulds and can trial a base insert cheaply.</td><td>Best licensing fit, but they will want a patent filing, test data and a moulded sample.</td></tr>
+<tr><td>Large consumer brands</td><td>Procter &amp; Gamble (<a href="https://pgresearchdevelop.com/blog/connect-develop-launch-website/">Connect + Develop</a>), Unilever (<a href="https://www.unilever.com/our-company/innovation-and-rd-at-unilever/innovate-with-us/">Open Innovation</a>), L'Oréal, Henkel, Beiersdorf, Kenvue, Colgate-Palmolive</td><td>Sustainability targets and EU rules. Formal portals for outside ideas exist.</td><td>Portals ask for <em>non-confidential</em> submissions (<a href="https://www.unilever.com/our-company/innovation-and-rd-at-unilever/information-on-submitting-a-technical-solution">Unilever</a>). File first. They see similar ideas often.</td></tr>
+<tr><td>Sustainability-led and refill brands</td><td>Indie clean-beauty and refill-station brands</td><td>A "zero-waste" claim is core to their story. They make decisions faster.</td><td>Small volumes and small royalties. Good as a proof point.</td></tr>
+<tr><td>Private-label manufacturers</td><td>Contract fillers making retailer store brands</td><td>Competing on value, and "every drop" fits that.</td><td>Very cost-sensitive. Only a zero-cost design (C) has a chance.</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="s7" id="next"><div class="wrap">
+<h2>7. Final recommendation: test the physics for under $500, then decide</h2>
+<div class="grid2">
+<div>
+<div class="score">
+<div><b>Worth pursuing?</b><span>Only as a low-cost experiment. Not as a patent-and-license play based on the concept as you described it.</span></div>
+<div><b>Is the problem significant?</b><span>Yes for thick products (up to ~26%), but airless pumps already solve that. It's moderate for thin products, where your design works best.</span></div>
+<div><b>Most promising design</b><span>Concept C (one-piece rim-and-foot base). It's the only route with near-zero unit cost and a plausible new claim.</span></div>
+<div><b>Biggest patent obstacle</b><span>Prior art, not blocking patents. Kline US 5,366,119 already discloses your core concept. '958 status is unverified but probably narrow.</span></div>
+<div><b>Prototype first</b><span>A residue rig. Print interchangeable floors (flat, bowl A, cone-and-well B, ridge-and-foot C), seal them into cut-down commercial pump bottles, and measure leftover product by weight with real shampoo, conditioner and lotion.</span></div>
+</div>
+<p><b>What would change my verdict:</b> rig data showing Concept C (or a tube-seat design) recovers 80%+ of the residue in <em>thick</em> products at no added unit cost, plus a clean professional search. With both, a supplier licence becomes plausible.</p>
+</div>
+<div>
+<h3>Next 5 steps</h3>
+<ol class="steps">
+<li><div><b>Verify the patent picture yourself (free, 1 day).</b> Pull '958's legal status, claims and file history (Google Patents and USPTO Patent Center). Read Kline's claims and figures. Search CPC B05B 11/ and B65D 47/ plus "sump" and "dip tube" for anything resembling Concept C.</div></li>
+<li><div><b>Measure the problem (about $100, 1 week).</b> Buy 10–12 pump products across shampoo, conditioner, body wash, lotion and soap. Pump each until it fails, then weigh the residue. That's your baseline and your pitch data.</div></li>
+<li><div><b>Build the residue rig (about $200–400, 2–3 weeks).</b> SLA-print the floor inserts and test each with the same products at room temperature. Record grams left and pump strokes. Include an off-the-shelf airless pump as the benchmark.</div></li>
+<li><div><b>File a US provisional only if the data shows a real, non-obvious gain.</b> Write it around the specific mechanism and the data, not just the shape. Micro-entity fees are low, but a registered patent agent's review (often $1.5k–$4k) is worth it. <span class="tag a">Assumption</span> check the current USPTO fee schedule. A provisional gives you 12 months to file the full application.</div></li>
+<li><div><b>Make one real moulded sample and pitch suppliers.</b> Ask a regional blow moulder to cut a base insert for a stock bottle. With patent-pending status, data and a sample, approach packaging suppliers and distributors first, then brand open-innovation portals. If no one bites within the 12-month provisional window, stop or switch to a design patent and small-brand sales.</div></li>
+</ol>
+</div>
+</div>
+</div></section>
+
+<section class="s8" id="sources"><div class="wrap">
+<h2>Sources and limits of this research</h2>
+<p><b>Limits:</b> Google Patents, USPTO full-text and Patent Center, Justia and FreePatentsOnline could not be opened directly from the research environment. Patent descriptions here come from search-engine extracts of those pages, not from reading full claims. No legal status other than "expired by age" was confirmed. This is not legal advice. A registered patent attorney or agent should confirm patentability and freedom to operate.</p>
+<div class="grid2">
+<ul class="src">
+<li><a href="https://patents.google.com/patent/US9433958">US 9,433,958 B2, Saver bottle (Google Patents)</a> · <a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/9433958">USPTO PDF</a> · <a href="https://patents.justia.com/patent/20160022096">US 2016/0022096 (Justia)</a></li>
+<li><a href="https://patents.google.com/patent/US5366119">US 5,366,119, Dispenser bottle with internal pump</a> · <a href="https://uspto.report/patent/grant/5366119">uspto.report</a></li>
+<li><a href="https://patents.google.com/patent/US20070181605">US 2007/0181605 A1, Fluid dispenser for minimizing residual fluid content</a></li>
+<li><a href="https://patents.google.com/patent/EP2737821A1/en">EP 2737821 A1, Bottle for a pump dispenser</a></li>
+<li><a href="https://patents.google.com/patent/WO2004062711A2/en">WO 2004/062711 A2, Nasal pump spray dispenser</a></li>
+<li><a href="https://brevets-patents.ic.gc.ca/opic-cipo/cpd/eng/patent/2506145/summary.html">CA 2,506,145 (CIPO)</a></li>
+<li><a href="https://patents.google.com/patent/US20100288794A1/en">US 2010/0288794 A1</a> · <a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/8181831">US 8,181,831</a> · <a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/8727184">US 8,727,184</a></li>
+<li><a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5464129">US 5,464,129, Pump spray bottle</a></li>
+<li><a href="https://patents.justia.com/patent/20110101034">US 2011/0101034, Fluid dispenser containing a baffle</a></li>
+<li><a href="https://uspto.report/patent/grant/8,322,576">US 8,322,576, Spray bottle reservoir system</a></li>
+<li><a href="https://uspto.report/patent/app/20140061253">US 2014/0061253, Liquid dispenser containers</a></li>
+<li><a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6779693">US 6,779,693, Weighted dip tube</a> · <a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6264073">US 6,264,073, Flexible dip tube</a> · <a href="https://patents.justia.com/patent/20150321209">US 2015/0321209, Lotion container dip tube</a></li>
+<li><a href="https://www.freepatentsonline.com/8839992.html">US 8,839,992</a> · <a href="https://patents.google.com/patent/US20100096415A1/en">US 2010/0096415 A1, Bottle with integral dip tube</a></li>
+<li><a href="https://patents.justia.com/patents-by-us-classification/222/377">USPC 222/377 Inlet trap (sump) patent list</a></li>
+</ul>
+<ul class="src">
+<li><a href="https://mdpi.com/2071-1050/17/3/1056">MDPI Sustainability 17(3):1056, cosmetic packaging residue study</a> · <a href="https://www.tribuneindia.com/news/in-depth/paying-for-what-you-dont-get-in-the-end">Tribune India summary</a></li>
+<li><a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/9248937">US 9,248,937 (background cites residue figures)</a></li>
+<li><a href="https://www.uspto.gov/web/offices/pac/mpep/s2590.html">MPEP 2590, Reinstatement after unpaid maintenance fee</a> · <a href="https://www.uspto.gov/patents/maintain">USPTO, Maintain your patent</a></li>
+<li><a href="https://www.berlinpackaging.com/insights/measuring-cutting-your-dip-tube-for-optimal-dispensing">Berlin Packaging, Measuring and cutting your dip tube</a></li>
+<li><a href="https://www.oberk.com/packaging-crash-course/pump-output-consistency">Oberk, Pump output consistency</a></li>
+<li><a href="https://patentimages.storage.googleapis.com/01/6d/52/f843efbe3d7c68/US6672470.pdf">US 6,672,470, Material distribution in moulded bottles</a></li>
+<li><a href="https://www.futuremarketinsights.com/reports/lotion-pump-market">Future Market Insights, Lotion pump market</a> · <a href="https://www.gminsights.com/industry-analysis/lotion-pump-market">GMI, Lotion pump market</a> · <a href="https://www.mordorintelligence.com/industry-reports/global-packaging-pumps-and-dispensers-market">Mordor, Pumps &amp; dispensers</a></li>
+<li><a href="https://cosmeticseurope.eu/policy-corner/packaging-and-packaging-waste-regulation-ppwr/">Cosmetics Europe, PPWR</a> · <a href="https://www.lw.com/en/insights/european-packaging-and-packaging-waste-regulation-summary-of-provisions-and-new-guidance">Latham &amp; Watkins, PPWR summary</a></li>
+<li><a href="https://www.unilever.com/our-company/innovation-and-rd-at-unilever/innovate-with-us/">Unilever, Innovate with us</a> · <a href="https://www.unilever.com/our-company/innovation-and-rd-at-unilever/innovate-with-us/information-on-submitting-a-technical-solution">Submitting a technical solution</a></li>
+<li><a href="https://pgresearchdevelop.com/blog/connect-develop-launch-website/">P&amp;G Connect + Develop</a></li>
+<li><a href="https://www.yahoo.com/lifestyle/cunning-redditor-calls-manufacturer-cutting-113000079.html">Consumer complaint coverage (Yahoo)</a></li>
+</ul>
+</div>
+<p class="key">Prepared 20 Dec 2026. Cost figures are rough ballparks for planning, not quotes.</p>
+</div></section>
+
+</body>
+</html>
